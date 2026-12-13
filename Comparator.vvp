@@ -1,0 +1,107 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000014baa022720 .scope module, "Comparator" "Comparator" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /OUTPUT 1 "gte";
+L_0000014baa04d1d0 .functor NOT 1, L_0000014baa04de90, C4<0>, C4<0>, C4<0>;
+L_0000014baa04d0f0 .functor AND 1, L_0000014baa04f010, L_0000014baa04d1d0, C4<1>, C4<1>;
+L_0000014baa04cec0 .functor XOR 1, L_0000014baa04f0b0, L_0000014baa04d350, C4<0>, C4<0>;
+L_0000014baa04cf30 .functor NOT 1, L_0000014baa04cec0, C4<0>, C4<0>, C4<0>;
+L_0000014baa04d080 .functor NOT 1, L_0000014baa04d670, C4<0>, C4<0>, C4<0>;
+L_0000014baa04cbb0 .functor AND 1, L_0000014baa04d3f0, L_0000014baa04d080, C4<1>, C4<1>;
+L_0000014baa04d240 .functor AND 1, L_0000014baa04cf30, L_0000014baa04cbb0, C4<1>, C4<1>;
+L_0000014baa04cc20 .functor XOR 1, L_0000014baa0a9d70, L_0000014baa0aaa90, C4<0>, C4<0>;
+L_0000014baa04cc90 .functor NOT 1, L_0000014baa04cc20, C4<0>, C4<0>, C4<0>;
+L_0000014baa04cd00 .functor AND 1, L_0000014baa04cf30, L_0000014baa04cc90, C4<1>, C4<1>;
+L_0000014baa04cde0 .functor NOT 1, L_0000014baa0a9af0, C4<0>, C4<0>, C4<0>;
+L_0000014baa04d010 .functor AND 1, L_0000014baa0aa9f0, L_0000014baa04cde0, C4<1>, C4<1>;
+L_0000014baa0ab930 .functor AND 1, L_0000014baa04cd00, L_0000014baa04d010, C4<1>, C4<1>;
+L_0000014baa0abd90 .functor XOR 1, L_0000014baa0a9370, L_0000014baa0a9eb0, C4<0>, C4<0>;
+L_0000014baa0ab310 .functor NOT 1, L_0000014baa0abd90, C4<0>, C4<0>, C4<0>;
+L_0000014baa0abbd0 .functor AND 1, L_0000014baa04cd00, L_0000014baa0ab310, C4<1>, C4<1>;
+L_0000014baa0abb60 .functor NOT 1, L_0000014baa0aa310, C4<0>, C4<0>, C4<0>;
+L_0000014baa0ab230 .functor AND 1, L_0000014baa0aa270, L_0000014baa0abb60, C4<1>, C4<1>;
+L_0000014baa0ab2a0 .functor AND 1, L_0000014baa0abbd0, L_0000014baa0ab230, C4<1>, C4<1>;
+L_0000014baa0ab070 .functor XOR 1, L_0000014baa0a9410, L_0000014baa0a9cd0, C4<0>, C4<0>;
+L_0000014baa0ab620 .functor NOT 1, L_0000014baa0ab070, C4<0>, C4<0>, C4<0>;
+L_0000014baa0ab8c0 .functor AND 1, L_0000014baa0abbd0, L_0000014baa0ab620, C4<1>, C4<1>;
+L_0000014baa0abc40 .functor OR 1, L_0000014baa04d0f0, L_0000014baa04d240, C4<0>, C4<0>;
+L_0000014baa0ab9a0 .functor OR 1, L_0000014baa0abc40, L_0000014baa0ab930, C4<0>, C4<0>;
+L_0000014baa0aba10 .functor OR 1, L_0000014baa0ab9a0, L_0000014baa0ab2a0, C4<0>, C4<0>;
+L_0000014baa0ab770 .functor OR 1, L_0000014baa0aba10, L_0000014baa0ab8c0, C4<0>, C4<0>;
+v0000014baa04d490_0 .net *"_ivl_1", 0 0, L_0000014baa04f010;  1 drivers
+v0000014baa04e250_0 .net *"_ivl_11", 0 0, L_0000014baa04d350;  1 drivers
+v0000014baa04e750_0 .net *"_ivl_12", 0 0, L_0000014baa04cec0;  1 drivers
+v0000014baa04e7f0_0 .net *"_ivl_17", 0 0, L_0000014baa04d3f0;  1 drivers
+v0000014baa04d530_0 .net *"_ivl_19", 0 0, L_0000014baa04d670;  1 drivers
+v0000014baa04f1f0_0 .net *"_ivl_20", 0 0, L_0000014baa04d080;  1 drivers
+v0000014baa04ee30_0 .net *"_ivl_22", 0 0, L_0000014baa04cbb0;  1 drivers
+v0000014baa04df30_0 .net *"_ivl_27", 0 0, L_0000014baa0a9d70;  1 drivers
+v0000014baa04e430_0 .net *"_ivl_29", 0 0, L_0000014baa0aaa90;  1 drivers
+v0000014baa04d8f0_0 .net *"_ivl_3", 0 0, L_0000014baa04de90;  1 drivers
+v0000014baa04ddf0_0 .net *"_ivl_30", 0 0, L_0000014baa04cc20;  1 drivers
+v0000014baa04eed0_0 .net *"_ivl_32", 0 0, L_0000014baa04cc90;  1 drivers
+v0000014baa04da30_0 .net *"_ivl_37", 0 0, L_0000014baa0aa9f0;  1 drivers
+v0000014baa04f150_0 .net *"_ivl_39", 0 0, L_0000014baa0a9af0;  1 drivers
+v0000014baa04dfd0_0 .net *"_ivl_4", 0 0, L_0000014baa04d1d0;  1 drivers
+v0000014baa04d710_0 .net *"_ivl_40", 0 0, L_0000014baa04cde0;  1 drivers
+v0000014baa04d7b0_0 .net *"_ivl_42", 0 0, L_0000014baa04d010;  1 drivers
+v0000014baa04e4d0_0 .net *"_ivl_47", 0 0, L_0000014baa0a9370;  1 drivers
+v0000014baa04ec50_0 .net *"_ivl_49", 0 0, L_0000014baa0a9eb0;  1 drivers
+v0000014baa04e890_0 .net *"_ivl_50", 0 0, L_0000014baa0abd90;  1 drivers
+v0000014baa04e6b0_0 .net *"_ivl_52", 0 0, L_0000014baa0ab310;  1 drivers
+v0000014baa04e930_0 .net *"_ivl_57", 0 0, L_0000014baa0aa270;  1 drivers
+v0000014baa04e1b0_0 .net *"_ivl_59", 0 0, L_0000014baa0aa310;  1 drivers
+v0000014baa04d990_0 .net *"_ivl_60", 0 0, L_0000014baa0abb60;  1 drivers
+v0000014baa04e9d0_0 .net *"_ivl_62", 0 0, L_0000014baa0ab230;  1 drivers
+v0000014baa04e2f0_0 .net *"_ivl_67", 0 0, L_0000014baa0a9410;  1 drivers
+v0000014baa04ea70_0 .net *"_ivl_69", 0 0, L_0000014baa0a9cd0;  1 drivers
+v0000014baa04e110_0 .net *"_ivl_70", 0 0, L_0000014baa0ab070;  1 drivers
+v0000014baa04e570_0 .net *"_ivl_72", 0 0, L_0000014baa0ab620;  1 drivers
+v0000014baa04d850_0 .net *"_ivl_76", 0 0, L_0000014baa0abc40;  1 drivers
+v0000014baa04d5d0_0 .net *"_ivl_78", 0 0, L_0000014baa0ab9a0;  1 drivers
+v0000014baa04eb10_0 .net *"_ivl_80", 0 0, L_0000014baa0aba10;  1 drivers
+v0000014baa04dad0_0 .net *"_ivl_9", 0 0, L_0000014baa04f0b0;  1 drivers
+o0000014baa059608 .functor BUFZ 4, C4<zzzz>; HiZ drive
+v0000014baa04ebb0_0 .net "a", 3 0, o0000014baa059608;  0 drivers
+o0000014baa059638 .functor BUFZ 4, C4<zzzz>; HiZ drive
+v0000014baa04e070_0 .net "b", 3 0, o0000014baa059638;  0 drivers
+v0000014baa04e390_0 .net "eq", 0 0, L_0000014baa0ab8c0;  1 drivers
+v0000014baa04db70_0 .net "eq1", 0 0, L_0000014baa0abbd0;  1 drivers
+v0000014baa04dc10_0 .net "eq2", 0 0, L_0000014baa04cd00;  1 drivers
+v0000014baa04ecf0_0 .net "eq3", 0 0, L_0000014baa04cf30;  1 drivers
+v0000014baa04ed90_0 .net "gt0", 0 0, L_0000014baa0ab2a0;  1 drivers
+v0000014baa04ef70_0 .net "gt1", 0 0, L_0000014baa0ab930;  1 drivers
+v0000014baa04e610_0 .net "gt2", 0 0, L_0000014baa04d240;  1 drivers
+v0000014baa04dcb0_0 .net "gt3", 0 0, L_0000014baa04d0f0;  1 drivers
+v0000014baa04dd50_0 .net "gte", 0 0, L_0000014baa0ab770;  1 drivers
+L_0000014baa04f010 .part o0000014baa059608, 3, 1;
+L_0000014baa04de90 .part o0000014baa059638, 3, 1;
+L_0000014baa04f0b0 .part o0000014baa059608, 3, 1;
+L_0000014baa04d350 .part o0000014baa059638, 3, 1;
+L_0000014baa04d3f0 .part o0000014baa059608, 2, 1;
+L_0000014baa04d670 .part o0000014baa059638, 2, 1;
+L_0000014baa0a9d70 .part o0000014baa059608, 2, 1;
+L_0000014baa0aaa90 .part o0000014baa059638, 2, 1;
+L_0000014baa0aa9f0 .part o0000014baa059608, 1, 1;
+L_0000014baa0a9af0 .part o0000014baa059638, 1, 1;
+L_0000014baa0a9370 .part o0000014baa059608, 1, 1;
+L_0000014baa0a9eb0 .part o0000014baa059638, 1, 1;
+L_0000014baa0aa270 .part o0000014baa059608, 0, 1;
+L_0000014baa0aa310 .part o0000014baa059638, 0, 1;
+L_0000014baa0a9410 .part o0000014baa059608, 0, 1;
+L_0000014baa0a9cd0 .part o0000014baa059638, 0, 1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Comparator.v";

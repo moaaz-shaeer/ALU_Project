@@ -1,0 +1,40 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Verilog: Compile & Simulate (Icarus)",
+            "type": "shell",
+            "command": "iverilog -g2012 -Wall -s Arithmetic -o \"${fileDirname}\\alu.vvp\" \"${fileDirname}\\Arithmetic_Unit.v\" \"${fileDirname}\\Adder.v\" \"${fileDirname}\\Comparator.v\"; if ($?) { vvp \"${fileDirname}\\alu.vvp\" }",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Verilog: Synthesize (Yosys)",
+            "type": "shell",
+            "command": "yosys -p \"read_verilog '${file}'; proc; opt; techmap; opt; stat\"",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Verilog: Open Waveform (GTKWave)",
+            "type": "shell",
+            "command": "gtkwave \"${fileDirname}\\${fileBasenameNoExtension}.vcd\"",
+            "group": "none",
+            "presentation": {
+                "reveal": "silent"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
