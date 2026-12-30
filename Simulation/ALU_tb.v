@@ -1,15 +1,21 @@
 `timescale 1ns/1ps
 
 module ALU_tb;
+    reg clk;
     reg [3:0] a, b, sel;
     wire [3:0] y;
 
     ALU dut (
+        .clk(clk),
         .a(a),
         .b(b),
         .sel(sel),
         .y(y)
     );
+
+    // 100 MHz clock (10 ns period)
+    initial clk = 1'b0;
+    always #5 clk = ~clk;
 
     integer ia, ib, op;
     integer total_tests, total_errors;
@@ -46,22 +52,26 @@ module ALU_tb;
         $dumpfile("alu_wave.vcd");
         $dumpvars(0, ALU_tb);
 
+        a = 4'd0;
+        b = 4'd0;
+        sel = 4'd0;
         total_tests = 0;
         total_errors = 0;
 
         $display("=============================================");
-        $display("  4-bit ALU Full Verification Testbench");
+        $display("  4-bit Clocked ALU Verification Testbench");
         $display("=============================================");
 
         for (op = 0; op < 16; op = op + 1) begin
-            sel = op[3:0];
             op_tests = 0;
             op_errors = 0;
 
             for (ia = 0; ia < 16; ia = ia + 1) begin
                 for (ib = 0; ib < 16; ib = ib + 1) begin
-                    a = ia[3:0];
-                    b = ib[3:0];
+                    @(negedge clk);
+                    sel = op[3:0];
+                    a   = ia[3:0];
+                    b   = ib[3:0];
 
                     // For division (0101 / 0110), only verify power-of-2 divisors (a = 1, 2, 4, 8)
                     if (sel == 4'b0101 || sel == 4'b0110) begin
@@ -70,7 +80,10 @@ module ALU_tb;
                         check_it = 1'b1;
                     end
 
-                    #10;
+                    // Wait for input FF capture + output FF capture (2 rising edges)
+                    @(posedge clk);
+                    @(posedge clk);
+                    #1;
 
                     if (check_it) begin
                         expected = calc_expected(a, b, sel);
@@ -88,7 +101,7 @@ module ALU_tb;
             end
 
             $display("sel=%b | tests=%0d | errors=%0d | %s",
-                     sel, op_tests, op_errors, (op_errors == 0) ? "PASS" : "FAIL");
+                     op[3:0], op_tests, op_errors, (op_errors == 0) ? "PASS" : "FAIL");
         end
 
         $display("=============================================");
